@@ -23,6 +23,9 @@ if (LINE.trim() !== LINE || LINE.includes("\n")) {
     "Entry line must be a single line with no surrounding whitespace.",
   );
 }
+if (/\s{2,}/.test(LINE)) {
+  throw new Error("Entry line must not contain consecutive whitespace.");
+}
 const sentences = LINE.split(".").filter((s) => s.trim().length > 0);
 if (sentences.length !== 1) {
   throw new Error("Entry line must be a single sentence.");
